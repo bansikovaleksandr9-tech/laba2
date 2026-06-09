@@ -1,0 +1,43 @@
+import math
+
+def f(x):
+    return x**2 - math.log(x + 1)
+
+def f_prime(x):
+    return 2*x - 1/(x + 1)
+
+a = 0.5
+b = 1.0
+eps = 0.0001
+
+print("Решение: x² - ln(x+1) = 0")
+print(f"Отрезок: [{a}, {b}]")
+
+x_old = (a + b) / 2
+iteration = 0
+
+while True:
+    
+    x_newton = x_old - f(x_old) / f_prime(x_old)
+    
+    
+    x_chord = a - f(a) * (b - a) / (f(b) - f(a))
+    
+    
+    x_new = (x_newton + x_chord) / 2
+    
+    iteration += 1
+    
+    if abs(f(x_new)) < eps:
+        print(f"\nКорень уравнения: x = {x_new:.4f}")
+        print(f"Количество итераций: {iteration}")
+        print(f"f({x_new:.4f}) = {f(x_new):.6f}")
+        break
+    
+    x_old = x_new
+    
+    
+    if f(a) * f(x_new) < 0:
+        b = x_new
+    else:
+        a = x_new
